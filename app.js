@@ -175,7 +175,7 @@ function listen(byUser){
   if(!navigator.onLine){hint('Đang mất mạng nên chưa nhận giọng nói được. Gõ vào ô bên dưới vẫn lưu bình thường.');return}
   const r=new SR(),me={r,text:'',err:'',drop:false,byUser};
   r.lang='vi-VN';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
-  r.onstart=()=>{if(ses===me)$('#heard').textContent='Đang nghe, nói đi…'};
+  r.onstart=()=>{if(ses===me)$('#heard').textContent='Mời bạn nói…'};
   r.onspeechstart=()=>{if(ses===me)dock.classList.add('voice')};
   r.onspeechend=()=>dock.classList.remove('voice');
   r.onresult=e=>{if(ses!==me)return;const t=transcript(e.results);if(!t)return;
