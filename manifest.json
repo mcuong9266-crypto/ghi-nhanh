@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Ghi Nhanh",
+  "short_name": "Ghi Nhanh",
+  "description": "Mở lên là nói, nói xong là lưu",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#155fc0",
+  "theme_color": "#155fc0",
+  "lang": "vi",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Gõ ghi chú", "url": "./?go=type", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Tổng kết ngày", "url": "./?go=review", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

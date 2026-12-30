@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Ghi Nhanh</title>
+<meta name="description" content="Mở lên là nói, nói xong là lưu">
+<meta name="theme-color" content="#2f7fe0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ghi Nhanh">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="sky">
+  <div class="top">
+    <h1 id="dayTitle"></h1>
+    <div class="tools">
+      <button id="bSearch" class="ic" aria-label="Tìm ghi chú"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      <button id="bSet" class="ic" aria-label="Cài đặt"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+    </div>
+  </div>
+  <svg id="arc" viewBox="0 0 360 104" role="img"></svg>
+  <nav id="days" aria-label="Chọn ngày"></nav>
+</header>
+
+<main>
+  <input id="q" type="search" placeholder="Tìm trong tất cả các ngày" aria-label="Tìm ghi chú" hidden>
+  <div id="cats" role="group" aria-label="Lọc theo mục"></div>
+  <div id="banner"></div>
+  <section id="list" aria-live="polite"></section>
+</main>
+
+<footer id="dock">
+  <div id="toast" role="status"></div>
+  <div id="live">
+    <div id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="heard"></p>
+    <button id="bCancel">Bỏ, không lưu</button>
+  </div>
+  <p id="hint" role="status"></p>
+  <form id="form">
+    <input id="txt" autocomplete="off" enterkeyhint="done" placeholder="Hoặc gõ ở đây" aria-label="Gõ ghi chú">
+    <button id="mic" type="button" aria-label="Nói để ghi chú">
+      <svg class="m" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+      <svg class="s" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+    </button>
+    <button id="add" aria-label="Lưu ghi chú"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  </form>
+</footer>
+
+<dialog id="dEdit"></dialog>
+<dialog id="dReview"></dialog>
+<dialog id="dSet"></dialog>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<script src="app.js"></script>
+</body>
+</html>
