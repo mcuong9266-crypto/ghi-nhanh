@@ -83,16 +83,16 @@ function drawArc(){
   $('#sky').dataset.p=h<5||h>=19?'night':h<7.5?'dawn':h<16.5?'day':'dusk';
   document.querySelector('meta[name=theme-color]').content=getComputedStyle($('#sky')).getPropertyValue('--sky1').trim();
   // Cung mặt trời: 5h sáng -> 23h
-  const pos=x=>{const a=Math.PI*(1-Math.min(1,Math.max(0,(x-5)/18)));return[180+160*Math.cos(a),84-70*Math.sin(a)]};
-  let s='<path d="M20 84A160 70 0 0 1 340 84" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 7"/>';
-  s+=`<text x="22" y="101">5h</text><text x="180" y="101">Giữa ngày</text><text x="338" y="101">23h</text>`;
+  const pos=x=>{const a=Math.PI*(1-Math.min(1,Math.max(0,(x-5)/18)));return[180+160*Math.cos(a),54-40*Math.sin(a)]};
+  let s='<path d="M20 54A160 40 0 0 1 340 54" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 7"/>';
+  s+=`<text x="42" y="60">5h</text><text x="315" y="60">23h</text>`;
   if(view===today()){
     const[x,y]=pos(h),night=h<5||h>=19;
-    s+=`<g stroke="none"><circle cx="${x}" cy="${y}" r="20" fill="#fff" opacity=".2"/><circle cx="${x}" cy="${y}" r="13" fill="${night?'#eef2ff':'#ffd23f'}"/></g>`;
+    s+=`<g stroke="none"><circle cx="${x}" cy="${y}" r="14" fill="#fff" opacity=".2"/><circle cx="${x}" cy="${y}" r="9.5" fill="${night?'#eef2ff':'#ffd23f'}"/></g>`;
   }
   const ns=db.notes.filter(n=>n.day===view&&key(new Date(n.t))===view);
   for(const n of ns){const d=new Date(n.t),[x,y]=pos(d.getHours()+d.getMinutes()/60);
-    s+=`<circle cx="${x}" cy="${y}" r="5.5" fill="${cat(n.cat).c}" stroke="#fff" stroke-width="2"/>`}
+    s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="${cat(n.cat).c}" stroke="#fff" stroke-width="2"/>`}
   $('#arc').innerHTML=s;$('#arc').setAttribute('aria-label',`${ns.length} ghi chú trong ngày, đánh dấu theo giờ`);
 }
 function drawDays(){
@@ -105,7 +105,7 @@ function drawDays(){
     s+=`<button data-k="${k}" class="${k===view?'on ':''}${has.has(k)?'has':''}" aria-label="${dayName(k)} ${dm(k)}"${k===view?' aria-current="date"':''}>${WD[d.getDay()]}<b>${d.getDate()}</b></button>`;
   }
   const el=$('#days');el.innerHTML=s;
-  const on=el.querySelector('.on');if(on)el.scrollLeft=on.offsetLeft-el.clientWidth/2+25;
+  const on=el.querySelector('.on');if(on)el.scrollLeft=on.offsetLeft-el.clientWidth/2+22;
 }
 function card(n){
   const c=cat(n.cat),k=key(new Date(n.t));

@@ -18,24 +18,24 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
 
 /* Bầu trời đổi theo giờ */
 #sky{background:linear-gradient(var(--sky1),var(--sky2));color:var(--onsky);
-  padding:calc(12px + env(safe-area-inset-top)) 0 14px;border-radius:0 0 30px 30px;overflow:hidden}
+  padding:calc(8px + env(safe-area-inset-top)) 0 8px;border-radius:0 0 24px 24px;overflow:hidden}
 #sky[data-p=dawn]{--sky1:#2d5fa8;--sky2:#d9774f}
 #sky[data-p=day]{--sky1:#155fc0;--sky2:#3d8bdc}
 #sky[data-p=dusk]{--sky1:#4a3286;--sky2:#c9553f}
 #sky[data-p=night]{--sky1:#0c1737;--sky2:#2c3d78}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;max-width:900px;margin:auto}
-h1{font-size:27px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+h1{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
 .tools{display:flex;gap:6px}
-.ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#ffffff26}
-.ic svg{width:23px}
-#arc{display:block;width:100%;max-width:520px;margin:2px auto 0}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ffffff26}
+.ic svg{width:21px}
+#arc{display:block;width:100%;max-width:520px;margin:-6px auto 0}
 #arc text{font-size:11.5px;font-weight:600;fill:#fff;stroke:none;text-anchor:middle}
-#days{display:flex;gap:6px;overflow-x:auto;padding:6px 18px 4px;scrollbar-width:none;max-width:900px;margin:auto}
+#days{display:flex;gap:6px;overflow-x:auto;padding:3px 18px 4px;scrollbar-width:none;max-width:900px;margin:auto}
 #days::-webkit-scrollbar,#cats::-webkit-scrollbar{display:none}
-#days button{flex:0 0 50px;height:60px;border-radius:17px;font-size:13px;line-height:1.25;position:relative;background:#ffffff1f}
-#days b{display:block;font-size:18px}
+#days button{flex:0 0 44px;height:46px;border-radius:14px;font-size:12px;line-height:1.15;padding:0 0 5px;position:relative;background:#ffffff1f}
+#days b{display:block;font-size:16px}
 #days .on{background:#fff;color:#15233d}
-#days .has::after{content:"";position:absolute;bottom:4px;left:22px;width:6px;height:6px;border-radius:3px;background:currentColor}
+#days .has::after{content:"";position:absolute;bottom:3px;left:19.5px;width:5px;height:5px;border-radius:3px;background:currentColor}
 
 main{max-width:900px;margin:auto;padding:14px 16px}
 #q{width:100%;height:50px;border-radius:16px;border:2px solid var(--line);background:var(--surface);padding:0 16px;margin-bottom:12px}
