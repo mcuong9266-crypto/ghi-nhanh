@@ -84,6 +84,11 @@ main{max-width:900px;margin:auto;padding:14px 16px}
 .rec #form{justify-content:center}
 .rec #mic{width:88px;height:88px;animation:ring 1.6s infinite}
 .rec #mic .m{display:none}.rec #mic .s{display:block;width:42px;stroke-width:3}
+.rec.busy #mic{background:#3a5284;animation:none;opacity:.75;pointer-events:none}
+.rec.busy #bars i{animation:bar .4s ease-in-out infinite alternate;opacity:.55}
+#modeBadge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#b8cdf8;background:#ffffff14;
+  padding:4px 12px;border-radius:14px;margin-bottom:8px;letter-spacing:.01em}
+#modeBadge:empty{display:none}
 @keyframes ring{from{box-shadow:0 0 0 0 #f04a2a99}to{box-shadow:0 0 0 26px #f04a2a00}}
 #heard{font-size:25px;line-height:1.3;font-weight:700;min-height:66px;max-height:38vh;overflow:auto;margin:12px 0 4px}
 #heard.wait{color:#b6c3e0;font-weight:600}
@@ -134,4 +139,17 @@ textarea{width:100%;min-height:110px;border-radius:18px;border:2px solid var(--l
 .ce input{height:46px;min-width:0;border-radius:13px;border:2px solid var(--line);background:var(--bg);padding:0 11px;font-size:16px}
 .ce input:first-child{text-align:center;padding:0}
 .ce .kw{grid-column:1/-1}
+.vf{margin:10px 0}
+.vf label{display:block;font-size:15px;font-weight:600;margin-bottom:5px}
+.vf small{display:block;font-size:13.5px;color:var(--soft);margin-top:4px;line-height:1.35}
+.vf a{color:#2f6fed;text-decoration:underline}
+@media (prefers-color-scheme:dark){.vf a{color:#79b0ff}}
+.vf select,.vf input[type=password],.vf input[type=text]{width:100%;height:46px;border-radius:13px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-size:15.5px;color:inherit}
+.vf textarea{min-height:74px;font-size:15.5px;padding:10px 12px;border-radius:13px}
+.keyrow{display:flex;gap:8px;align-items:center}
+.keyrow input{flex:1;min-width:0}
+.keyrow .btn{min-height:46px;padding:0 14px;font-size:14.5px;flex:none}
+.vstat{font-size:14px;font-weight:600;padding:8px 12px;border-radius:12px;background:var(--bg);color:var(--soft);margin:6px 0 10px}
+.vstat.ok{color:#0f9d8a}.vstat.err{color:#d02f1c}
+@media (prefers-color-scheme:dark){.vstat.err{color:#ff8a78}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
